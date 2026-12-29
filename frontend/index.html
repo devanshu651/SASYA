@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>SASYA</title>
+    <script>
+      (function () {
+        var preference = 'light';
+        try {
+          var saved = localStorage.getItem('sasya.theme');
+          if (saved === 'dark' || saved === 'system') preference = saved;
+        } catch {}
+        document.documentElement.dataset.preference = preference;
+        document.documentElement.dataset.theme =
+          preference === 'system'
+            ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : preference;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
