@@ -1,0 +1,8 @@
+{
+  "lot_id": "LOT-001",
+  "current_kg": 1000,
+  "expected_kg": 900,
+  "today_inr_per_kg": 20,
+  "future_inr_per_kg": 22,
+  "extra_cost_inr": 500
+}

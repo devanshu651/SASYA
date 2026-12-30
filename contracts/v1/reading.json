@@ -1,0 +1,10 @@
+{
+  "device_id": "ESP-01",
+  "lot_id": "LOT-001",
+  "event_id": "boot7-42",
+  "captured_at": "2026-12-29T08:00:00Z",
+  "temperature_c": 28.5,
+  "humidity_pct": 75,
+  "fan_on": true,
+  "source": "simulated"
+}
