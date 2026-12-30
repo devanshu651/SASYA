@@ -96,7 +96,7 @@ export function roof(a: Assembly, material: T.MeshStandardMaterial) {
     [-5.49, 5.49, -3.56, 0.03],
     [-5.49, -2.41, 0, 3.56],
     [2.82, 5.49, 0, 3.56],
-    ] as const) {
+  ] as const) {
     const sheet = new T.Mesh(roofSheet(x0, x1, z0, z1), material);
     sheet.castShadow = true;
     sheet.receiveShadow = true;

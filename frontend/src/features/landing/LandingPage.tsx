@@ -17,6 +17,7 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LandingNavbar } from './components/LandingNavbar';
+import { ProductWalkthrough } from './components/ProductWalkthrough';
 import WarehouseViewer from './warehouse/WarehouseViewer';
 import { systems, type SystemId, type ViewerState } from './data';
 import './styles/landing.css';
@@ -58,6 +59,9 @@ export default function LandingPage() {
   }, [active, close]);
   useEffect(() => {
     const prev = document.title;
+    if (window.location.hash === '#walkthrough') {
+      document.getElementById('walkthrough')?.scrollIntoView?.();
+    }
     document.title = 'SASYA — Smart agricultural storage';
     return () => {
       document.title = prev;
@@ -117,10 +121,6 @@ export default function LandingPage() {
         Skip to warehouse
       </a>
       <LandingNavbar
-        start={() => {
-          openSystem('01');
-          jumpToScene();
-        }}
         technology={() => {
           openSystem('04');
           jumpToScene();
@@ -272,6 +272,7 @@ export default function LandingPage() {
             })}
           </div>
         </section>
+        <ProductWalkthrough />
         <div className="landing-foot">
           <span>
             SASYA <i>/</i> Smart storage

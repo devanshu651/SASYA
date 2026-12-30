@@ -28,7 +28,7 @@ The server binds to [127.0.0.1 on port 5173](http://127.0.0.1:5173) and fails if
 
 ## Phase 2B.1 warehouse explorer
 
-Open [the landing page](http://127.0.0.1:5173/). Explore in 3D raises the cutaway roof. Drag or focus the model and use the arrow keys to orbit. The reset button returns to the initial camera and roof opening. Numbered hotspots and the system index open the same component descriptions. Platform stays on the hero, How it Works explains the controls, Technology selects the controller, and Get Started opens the first component. Sign In explains account availability.
+Open [the landing page](http://127.0.0.1:5173/). Explore in 3D raises the cutaway roof. Drag or focus the model and use the arrow keys to orbit. The reset button returns to the initial camera and roof opening. Numbered hotspots and the system index open the same component descriptions. Platform stays on the hero, How it Works explains the controls, Technology selects the controller. Get Started opens /signup and Sign In opens /login.
 
 The HTML headline, navigation and component index render independently of WebGL. The Three.js renderer loads on demand through React Three Fiber. The model uses original, deterministic geometry, local procedural surface maps and an orthographic Drei camera. Roof, structure, stock, mechanical services, fan rotor and pallet truck are separate scene groups. Replace individual assemblies in `src/features/landing/warehouse/model.ts` to introduce future GLBs. Component labels and their 3D anchor coordinates live in `src/features/landing/data.ts`.
 
@@ -128,3 +128,25 @@ All routes use JSON and return HTTP 200 on success. The following paths are rela
 The server owns statuses, freshness and financial arithmetic. The live client propagates HTTP failures, including the server's `{detail:string}` body (401 authentication, 404 unknown lot, 422 invalid input). The screen polls latest every five seconds while visible. A failure shows Offline and the last successful request time if available. Simulated readings are labelled in both modes.
 
 Once Developer A shares the repository commit, `contracts/v1/` fixtures and a running v1 API, compare the fixtures and confirm CORS permits `http://127.0.0.1:5173`, GET, POST and JSON headers. Set `VITE_USE_MOCK=false`, restart Vite, inspect the browser network request and confirm source, units, NO_DATA, fresh/stale and offline states against A's service. Check the page 4 compare responses against the client fixtures before building the comparison UI. Coordinate contract changes with Developer A.
+
+## Phase 2C account preview
+
+The /login and /signup routes reuse shared fields, password visibility controls, buttons and themes. Account access is coming soon. Submission is disabled while Developer A confirms the authentication contract. Preview credentials stay in the inputs and reset on route changes. Explore the demo returns to /#walkthrough.
+
+The integration checklist is in [the auth handoff](src/features/auth/HANDOFF.md). Run node review/check-account.mjs with the development server available to check navigation, keyboard focus, themes and preview privacy in desktop and 360 px views. Screenshots are saved in review/screenshots/.
+
+## Phase 2D setup preview
+
+Use the signup link Preview warehouse setup or open /onboarding/warehouse. The steps use /onboarding/device and /onboarding/inventory, followed by /onboarding/review. Draft values stay in memory for this flow and clear on exit or reload. Each step displays Demo setup. The registration form remains in preview mode with submission disabled.
+
+The setup checks required warehouse/location/crop fields, requires the simulated-reading choice and accepts only finite positive kg values. Back and edit controls preserve the draft. The summary links to the working landing demo. Future API data requirements are in [the setup handoff](src/features/onboarding/HANDOFF.md).
+
+With the local Vite server running, node review/check-setup.mjs checks the keyboard flow, validation, edits and layout at 360 px and desktop widths and saves screenshots in review/screenshots/.
+
+## Phase 3.1 warehouse dashboard
+
+Open /app/dashboard directly for labelled sample context or use Open demo dashboard on the setup review. Setup context passes through a React context in memory. Refreshing replaces it with sample warehouse and batch details. It is displayed separately from the fixed v1 LOT-001 / ESP-01 feed.
+
+The dashboard reuses the central API client and the shared latest-reading query, polling every five seconds. VITE_USE_MOCK controls the adapter. Fixed mock readings are labelled simulated with illustrative freshness. Server status drives attention. A failed request retains cached telemetry and its original capture time, shows the last successful response time, and marks current freshness unknown. Device connectivity remains unknown because v1 supplies no connection state.
+
+Run node review/check-dashboard.mjs with Vite running for desktop and 360 px light/dark captures, setup transfer and refresh-reset checks. Dashboard state tests include loading, all four statuses and initial/refetch failures. Existing transport tests cover HTTP failures without mock fallback.

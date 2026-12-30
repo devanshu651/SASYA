@@ -1,0 +1,96 @@
+.account-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--foreground);
+}
+.account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(20px, 5vw, 72px);
+  border-bottom: 1px solid var(--border);
+}
+.account-header > a {
+  font-size: 27px;
+  color: var(--primary);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.account-main {
+  width: min(100% - 40px, 380px);
+  margin: auto;
+  padding: 40px 0;
+}
+.account-intro .micro {
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 16px;
+}
+.account-intro h1 {
+  font-size: clamp(28px, 4vw, 34px);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  outline: none;
+}
+.account-intro > p:last-child {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.account-preview {
+  padding: 12px 14px;
+  margin: 24px 0 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-size: 13px;
+  font-weight: 550;
+}
+.account-switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 24px;
+}
+.account-switch a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.account-demo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--primary);
+  margin-top: 10px;
+}
+.account-demo:hover {
+  text-decoration: underline;
+}
+.account-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 16px 20px;
+}
+@media (max-width: 420px) {
+  .account-header {
+    padding-block: 12px;
+  }
+  .account-main {
+    padding-block: 28px;
+  }
+  .account-main .control {
+    font-size: 16px;
+  }
+}

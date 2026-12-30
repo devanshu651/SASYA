@@ -3,13 +3,9 @@ import { ArrowUpRight, Menu, X, Sun, Moon } from 'lucide-react';
 import { SasyaLogo } from '@/components/brand/Brand';
 import { ModalDialog } from '@/components/ui/Feedback';
 import { useTheme } from '@/app/theme';
-export function LandingNavbar({
-  start,
-  technology,
-}: {
-  start: () => void;
-  technology: () => void;
-}) {
+import { Link } from 'react-router';
+import { routes } from '@/constants/routes';
+export function LandingNavbar({ technology }: { technology: () => void }) {
   const [open, setOpen] = useState(false),
     trigger = useRef<HTMLButtonElement>(null);
   const { preference, setPreference } = useTheme();
@@ -25,11 +21,9 @@ export function LandingNavbar({
     return () => window.removeEventListener('keydown', close);
   }, [open]);
   const signIn = (
-    <ModalDialog
-      title="Account access"
-      description="Sign-in will be available in a later release. The warehouse explorer is open to everyone."
-      trigger={<button className="sign-in">Sign In</button>}
-    />
+    <Link className="sign-in" to={routes.public.login}>
+      Sign In
+    </Link>
   );
   return (
     <header className="landing-header">
@@ -77,9 +71,9 @@ export function LandingNavbar({
             <Moon className="dark-icon" size={16} />
           </button>
           <span className="desktop-sign">{signIn}</span>
-          <button className="get-started" onClick={start}>
+          <Link className="get-started" to={routes.public.signup}>
             Get Started <ArrowUpRight size={15} />
-          </button>
+          </Link>
           <button
             ref={trigger}
             className="nav-toggle"
