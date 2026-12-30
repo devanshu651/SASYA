@@ -3,15 +3,18 @@ import { describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '@/app/ThemeProvider';
 import LandingPage from '@/features/landing/LandingPage';
 import { systems } from '@/features/landing/data';
+import { MemoryRouter } from 'react-router';
 vi.mock('motion/react', async (original) => ({
   ...(await original<typeof import('motion/react')>()),
   useReducedMotion: () => true,
 }));
 function openPage() {
   render(
-    <ThemeProvider>
-      <LandingPage />
-    </ThemeProvider>,
+    <MemoryRouter>
+      <ThemeProvider>
+        <LandingPage />
+      </ThemeProvider>
+    </MemoryRouter>,
   );
 }
 describe('warehouse landing experience without WebGL', () => {
@@ -51,13 +54,15 @@ describe('warehouse landing experience without WebGL', () => {
       expect(trigger).toHaveFocus();
     },
   );
-  it('explains planned sign-in without collecting credentials', async () => {
+  it('links account navigation to the preview routes', async () => {
     openPage();
     await screen.findByText('Static cutaway');
-    fireEvent.click(screen.getAllByRole('button', { name: 'Sign In' })[0]!);
-    expect(
-      screen.getByRole('dialog', { name: 'Account access' }),
-    ).toHaveTextContent('later release');
-    expect(screen.queryByRole('textbox')).toBeNull();
+    for (const link of screen.getAllByRole('link', { name: 'Sign In' })) {
+      expect(link).toHaveAttribute('href', '/login');
+    }
+    expect(screen.getByRole('link', { name: /Get Started/ })).toHaveAttribute(
+      'href',
+      '/signup',
+    );
   });
 });

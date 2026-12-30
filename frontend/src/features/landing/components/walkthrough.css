@@ -1,0 +1,236 @@
+.walkthrough {
+  padding: clamp(40px, 6vw, 80px) 0;
+  color: var(--land-ink);
+  border-top: 1px solid var(--rule);
+}
+.walkthrough-heading {
+  margin-bottom: 32px;
+  max-width: 650px;
+}
+.walkthrough-heading .landing-kicker {
+  margin-bottom: 16px;
+}
+.walkthrough-heading h2 {
+  font-size: clamp(30px, 3.5vw, 50px);
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+.walkthrough p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--land-soft);
+}
+.walkthrough .mono {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.walkthrough-observations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid var(--rule);
+}
+.walkthrough-step {
+  padding: 24px 28px 24px 0;
+  min-width: 0;
+}
+.walkthrough-step + .walkthrough-step {
+  border-left: 1px solid var(--rule);
+  padding: 24px 0 24px 28px;
+}
+.step-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.step-heading > .mono {
+  color: var(--land-soft);
+}
+.step-heading h3 {
+  font-size: clamp(21px, 2vw, 28px);
+}
+.reading-example,
+.inspection-example {
+  min-height: 164px;
+  margin-bottom: 16px;
+}
+.reading-example dl {
+  display: flex;
+  gap: clamp(24px, 5vw, 80px);
+  margin: 16px 0;
+}
+.reading-example dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--land-soft);
+}
+.reading-example dd,
+.batch-weight {
+  font: 650 32px/1.3 var(--font-heading);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.inspection-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--warning);
+}
+.inspection-example > .mono {
+  color: var(--land-soft);
+}
+.walkthrough .batch-weight {
+  font-size: 32px;
+  margin: 13px 0;
+  color: var(--land-ink);
+}
+.batch-weight span {
+  font: 400 14px var(--font-ui);
+  letter-spacing: normal;
+  color: var(--land-soft);
+}
+.walkthrough-decision {
+  padding-top: 28px;
+}
+.walkthrough-decision > .step-heading {
+  margin-bottom: 8px;
+}
+.comparison-assumptions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 24px 0;
+}
+.comparison-assumptions dt {
+  font-size: 12px;
+  color: var(--land-soft);
+}
+.comparison-assumptions dd {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.weight-scenarios legend {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.weight-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.weight-scenarios label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.weight-scenarios input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--land-ink);
+}
+.weight-scenarios label:has(:checked) {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--input);
+}
+.comparison-results {
+  margin-top: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.comparison-results dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.comparison-results dl > div {
+  padding: 20px 24px;
+}
+.comparison-results dl > div + div {
+  border-left: 1px solid var(--rule);
+}
+.comparison-results dt {
+  font-size: 13px;
+  color: var(--land-soft);
+}
+.comparison-results dd {
+  font: 650 clamp(26px, 3vw, 40px)/1.3 var(--font-heading);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0;
+}
+.comparison-results dl span {
+  font-size: 12px;
+  color: var(--land-soft);
+}
+.walkthrough .comparison-difference {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-top: 1px solid var(--rule);
+}
+.comparison-difference strong {
+  font-weight: 700;
+}
+.walkthrough .comparison-disclaimer {
+  font-size: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 650px) {
+  .walkthrough-heading {
+    margin-bottom: 24px;
+  }
+  .walkthrough-observations {
+    grid-template-columns: 1fr;
+  }
+  .walkthrough-step,
+  .walkthrough-step + .walkthrough-step {
+    padding: 22px 0;
+    border-left: 0;
+  }
+  .walkthrough-step + .walkthrough-step {
+    border-top: 1px solid var(--rule);
+  }
+  .reading-example,
+  .inspection-example {
+    min-height: 0;
+  }
+  .comparison-assumptions {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+  }
+  .weight-scenarios {
+    gap: 8px;
+  }
+  .weight-scenarios label {
+    padding: 10px 12px;
+    flex: 1;
+    font-size: 13px;
+  }
+  .comparison-results dl > div {
+    padding: 16px 12px;
+  }
+  .comparison-results dl span {
+    display: block;
+    line-height: 1.5;
+  }
+  .walkthrough .comparison-difference {
+    padding: 14px 12px;
+  }
+}

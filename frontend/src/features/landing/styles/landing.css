@@ -776,10 +776,18 @@
     border-top: 1px solid var(--rule);
   }
   .system-note {
-    bottom: 0;
-    right: 0;
-    max-width: 100%;
-    width: 100%;
+    position: fixed;
+    z-index: 15;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    max-height: calc(
+      100dvh - max(12px, env(safe-area-inset-top)) -
+        max(12px, env(safe-area-inset-bottom))
+    );
+    overflow-y: auto;
   }
   .index-caption {
     padding-top: 10px;

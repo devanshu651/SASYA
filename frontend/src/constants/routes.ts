@@ -12,6 +12,7 @@ export const routes = {
     warehouse: '/onboarding/warehouse',
     device: '/onboarding/device',
     inventory: '/onboarding/inventory',
+    review: '/onboarding/review',
   },
   app: {
     dashboard: '/app/dashboard',

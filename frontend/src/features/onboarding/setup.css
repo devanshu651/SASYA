@@ -1,0 +1,74 @@
+.setup-main {
+  width: min(100% - 40px, 440px);
+}
+.setup-label {
+  display: inline-block;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.setup-progress {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.setup-temporary {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 14px 0 24px;
+}
+.setup-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
+.setup-actions > a {
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 12px 0;
+}
+.setup-device {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.setup-device legend {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 4px;
+}
+.setup-device > p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.setup-device > .validation {
+  color: var(--error);
+}
+.setup-summary > div {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.setup-summary dt {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.setup-summary dd {
+  font-size: 16px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+.setup-summary .btn {
+  margin-left: -12px;
+}
